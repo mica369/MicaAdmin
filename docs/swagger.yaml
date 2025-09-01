@@ -1,0 +1,241 @@
+basePath: /api/
+definitions:
+  model.Menu:
+    properties:
+      component:
+        description: 组件名称
+        type: string
+      createTime:
+        description: 创建时间
+        type: string
+      deleted:
+        description: 是否删除
+        type: boolean
+      id:
+        description: id
+        type: integer
+      menuName:
+        description: 菜单名称
+        type: string
+      path:
+        description: 组件路径
+        type: string
+      updateTime:
+        description: 更新时间
+        type: string
+    type: object
+  model.Role:
+    properties:
+      createTime:
+        description: 创建时间
+        type: string
+      deleted:
+        description: 是否删除
+        type: boolean
+      id:
+        description: id
+        type: integer
+      roleCode:
+        description: 角色编码
+        type: string
+      roleName:
+        description: 角色名称
+        type: string
+      updateTime:
+        description: 更新时间
+        type: string
+    type: object
+  model.User:
+    properties:
+      createTime:
+        description: 创建时间
+        type: string
+      deleted:
+        description: 是否删除
+        type: integer
+      id:
+        description: id
+        type: integer
+      updateTime:
+        description: 更新时间
+        type: string
+      userName:
+        description: 用户名
+        type: string
+    type: object
+  types.LoginRequest:
+    properties:
+      password:
+        description: 密码
+        type: string
+      userName:
+        description: 用户名
+        type: string
+    required:
+    - password
+    - userName
+    type: object
+host: localhost:8081
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a todo list application.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: MicaAdmin API
+  version: "1.0"
+paths:
+  /CreateUser:
+    post:
+      consumes:
+      - application/json
+      description: 创建用户
+      parameters:
+      - description: 用户信息
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/model.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.User'
+      summary: 创建用户
+      tags:
+      - 用户
+  /GetAllUserInfo:
+    get:
+      consumes:
+      - application/json
+      description: 获取所有用户的信息列表
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.User'
+            type: array
+      summary: 获取所有用户信息
+      tags:
+      - 用户
+  /GetMenusByUserId/{id}:
+    get:
+      consumes:
+      - application/json
+      description: 通过用户ID获取用户菜单
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Menu'
+            type: array
+      summary: 通过用户ID获取用户菜单
+      tags:
+      - 用户
+  /GetRolesByUserId/{id}:
+    get:
+      consumes:
+      - application/json
+      description: 通过用户ID获取用户角色
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Role'
+            type: array
+      summary: 通过用户ID获取用户角色
+      tags:
+      - 用户
+  /GetUserInfoById/{id}:
+    get:
+      consumes:
+      - application/json
+      description: 根据用户ID获取特定用户信息
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.User'
+      summary: 通过id获取单个用户信息
+      tags:
+      - 用户
+  /Login:
+    post:
+      consumes:
+      - application/json
+      description: 用户登录
+      parameters:
+      - description: 用户登录信息
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/types.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 登录成功
+          schema:
+            type: string
+      tags:
+      - 用户登录
+  /UpdateUser:
+    put:
+      consumes:
+      - application/json
+      description: 更新用户信息
+      parameters:
+      - description: 用户信息
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/model.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.User'
+      summary: 更新用户信息
+      tags:
+      - 用户
+swagger: "2.0"
